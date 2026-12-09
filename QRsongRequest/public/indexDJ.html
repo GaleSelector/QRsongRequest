@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GaleSelector</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="card">
+
+      <div class="icon">
+        <a href="https://www.instagram.com/galeselectormusic">
+        <img src="GaleSelector.PNG" style="width:100%"/>
+        </a>
+      </div>
+
+      <h2>Richiedi una canzone 🎵</h2>
+
+      <p>
+        Inserisci il titolo e l'artista della canzone che vuoi richiedere.
+      </p>
+
+      <form id="songForm">
+
+        <label for="title">Titolo della canzone</label>
+
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="Es. Bohemian Rhapsody"
+          required
+          autocomplete="off"
+        >
+
+        <label for="artist">Artista</label>
+
+        <input
+          type="text"
+          id="artist"
+          name="artist"
+          placeholder="Es. Queen"
+          required
+          autocomplete="off"
+        >
+
+        <button type="submit" id="submitButton">
+          Invia richiesta
+        </button>
+
+      </form>
+
+      <p id="message"></p>
+
+      <a href="https://www.instagram.com/galeselectormusic" style="display: inline-flex; align-items: center; gap: 8px;">
+          <img src="instagram.png" style="width: 30px; height: auto;" alt="Instagram">
+          <span>Seguimi su @galeselectormusic</span>
+      </a>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
