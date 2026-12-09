@@ -5,12 +5,152 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>GaleSelector</title>
+  <style>
+
+
+/* SFONDO MUSICALE GN FACTOR - PIOGGIA DI NOTE */
+
+.music-notes {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.music-notes span {
+    position: absolute;
+    bottom: -60px;
+    color: #FFD600;
+    font-weight: bold;
+
+    /* Maggiore trasparenza */
+    opacity: 0;
+
+    /* Luminosità delicata */
+    text-shadow: 0 0 5px rgba(255, 214, 0, 0.25);
+
+    animation: floatingNotes linear infinite;
+    will-change: transform, opacity;
+}
+
+/* 50 note distribuite sullo schermo */
+
+.music-notes span:nth-child(1)  { left: 2%;  font-size: 24px; animation-duration: 7s; animation-delay: 0s; }
+.music-notes span:nth-child(2)  { left: 5%;  font-size: 35px; animation-duration: 9s; animation-delay: 1s; }
+.music-notes span:nth-child(3)  { left: 8%;  font-size: 20px; animation-duration: 6s; animation-delay: 2s; }
+.music-notes span:nth-child(4)  { left: 11%; font-size: 40px; animation-duration: 10s; animation-delay: 3s; }
+.music-notes span:nth-child(5)  { left: 14%; font-size: 27px; animation-duration: 8s; animation-delay: 1s; }
+.music-notes span:nth-child(6)  { left: 17%; font-size: 32px; animation-duration: 7s; animation-delay: 4s; }
+.music-notes span:nth-child(7)  { left: 20%; font-size: 22px; animation-duration: 9s; animation-delay: 2s; }
+.music-notes span:nth-child(8)  { left: 23%; font-size: 38px; animation-duration: 6s; animation-delay: 5s; }
+.music-notes span:nth-child(9)  { left: 26%; font-size: 25px; animation-duration: 8s; animation-delay: 3s; }
+.music-notes span:nth-child(10) { left: 29%; font-size: 30px; animation-duration: 7s; animation-delay: 0s; }
+
+.music-notes span:nth-child(11) { left: 32%; font-size: 42px; animation-duration: 10s; animation-delay: 2s; }
+.music-notes span:nth-child(12) { left: 35%; font-size: 24px; animation-duration: 6s; animation-delay: 4s; }
+.music-notes span:nth-child(13) { left: 38%; font-size: 34px; animation-duration: 9s; animation-delay: 1s; }
+.music-notes span:nth-child(14) { left: 41%; font-size: 20px; animation-duration: 7s; animation-delay: 3s; }
+.music-notes span:nth-child(15) { left: 44%; font-size: 38px; animation-duration: 8s; animation-delay: 5s; }
+.music-notes span:nth-child(16) { left: 47%; font-size: 26px; animation-duration: 6s; animation-delay: 2s; }
+.music-notes span:nth-child(17) { left: 50%; font-size: 32px; animation-duration: 9s; animation-delay: 0s; }
+.music-notes span:nth-child(18) { left: 53%; font-size: 22px; animation-duration: 7s; animation-delay: 4s; }
+.music-notes span:nth-child(19) { left: 56%; font-size: 40px; animation-duration: 10s; animation-delay: 1s; }
+.music-notes span:nth-child(20) { left: 59%; font-size: 28px; animation-duration: 8s; animation-delay: 3s; }
+
+.music-notes span:nth-child(21) { left: 62%; font-size: 36px; animation-duration: 7s; animation-delay: 5s; }
+.music-notes span:nth-child(22) { left: 65%; font-size: 24px; animation-duration: 9s; animation-delay: 2s; }
+.music-notes span:nth-child(23) { left: 68%; font-size: 42px; animation-duration: 6s; animation-delay: 0s; }
+.music-notes span:nth-child(24) { left: 71%; font-size: 30px; animation-duration: 8s; animation-delay: 4s; }
+.music-notes span:nth-child(25) { left: 74%; font-size: 22px; animation-duration: 7s; animation-delay: 1s; }
+.music-notes span:nth-child(26) { left: 77%; font-size: 38px; animation-duration: 10s; animation-delay: 3s; }
+.music-notes span:nth-child(27) { left: 80%; font-size: 26px; animation-duration: 6s; animation-delay: 5s; }
+.music-notes span:nth-child(28) { left: 83%; font-size: 34px; animation-duration: 9s; animation-delay: 2s; }
+.music-notes span:nth-child(29) { left: 86%; font-size: 20px; animation-duration: 8s; animation-delay: 0s; }
+.music-notes span:nth-child(30) { left: 89%; font-size: 40px; animation-duration: 7s; animation-delay: 4s; }
+
+.music-notes span:nth-child(31) { left: 92%; font-size: 28px; animation-duration: 9s; animation-delay: 1s; }
+.music-notes span:nth-child(32) { left: 95%; font-size: 36px; animation-duration: 6s; animation-delay: 3s; }
+.music-notes span:nth-child(33) { left: 98%; font-size: 24px; animation-duration: 8s; animation-delay: 5s; }
+.music-notes span:nth-child(34) { left: 7%;  font-size: 42px; animation-duration: 11s; animation-delay: 6s; }
+.music-notes span:nth-child(35) { left: 19%; font-size: 30px; animation-duration: 7s; animation-delay: 6s; }
+.music-notes span:nth-child(36) { left: 31%; font-size: 22px; animation-duration: 9s; animation-delay: 7s; }
+.music-notes span:nth-child(37) { left: 43%; font-size: 38px; animation-duration: 8s; animation-delay: 6s; }
+.music-notes span:nth-child(38) { left: 55%; font-size: 26px; animation-duration: 10s; animation-delay: 7s; }
+.music-notes span:nth-child(39) { left: 67%; font-size: 34px; animation-duration: 7s; animation-delay: 6s; }
+.music-notes span:nth-child(40) { left: 79%; font-size: 20px; animation-duration: 9s; animation-delay: 7s; }
+
+.music-notes span:nth-child(41) { left: 91%; font-size: 40px; animation-duration: 8s; animation-delay: 6s; }
+.music-notes span:nth-child(42) { left: 13%; font-size: 28px; animation-duration: 11s; animation-delay: 8s; }
+.music-notes span:nth-child(43) { left: 25%; font-size: 36px; animation-duration: 7s; animation-delay: 8s; }
+.music-notes span:nth-child(44) { left: 37%; font-size: 24px; animation-duration: 9s; animation-delay: 9s; }
+.music-notes span:nth-child(45) { left: 49%; font-size: 42px; animation-duration: 8s; animation-delay: 8s; }
+.music-notes span:nth-child(46) { left: 61%; font-size: 30px; animation-duration: 10s; animation-delay: 9s; }
+.music-notes span:nth-child(47) { left: 73%; font-size: 22px; animation-duration: 7s; animation-delay: 8s; }
+.music-notes span:nth-child(48) { left: 85%; font-size: 38px; animation-duration: 9s; animation-delay: 9s; }
+.music-notes span:nth-child(49) { left: 96%; font-size: 26px; animation-duration: 8s; animation-delay: 10s; }
+.music-notes span:nth-child(50) { left: 40%; font-size: 34px; animation-duration: 7s; animation-delay: 10s; }
+
+
+@keyframes floatingNotes {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(180deg);
+        opacity: 0.60;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-notes span {
+        animation: none;
+        display: none;
+    }
+}
+
+  </style>
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+  <!-- ANIMAZIONE NOTE MUSICALI -->
+  <div class="music-notes" aria-hidden="true">
+    <span>♪</span><span>♫</span><span>♬</span><span>♪</span><span>♫</span>
+    <span>♬</span><span>♪</span><span>♫</span><span>♪</span><span>♬</span>
+    <span>♫</span><span>♪</span><span>♬</span><span>♫</span><span>♪</span>
+    <span>♬</span><span>♫</span><span>♪</span><span>♬</span><span>♫</span>
+    <span>♪</span><span>♬</span><span>♫</span><span>♪</span><span>♬</span>
+    <span>♫</span><span>♪</span><span>♬</span><span>♫</span><span>♪</span>
+    <span>♬</span><span>♫</span><span>♪</span><span>♬</span><span>♫</span>
+    <span>♪</span><span>♬</span><span>♫</span><span>♪</span><span>♬</span>
+    <span>♫</span><span>♪</span><span>♬</span><span>♫</span><span>♪</span>
+    <span>♬</span><span>♫</span><span>♪</span><span>♬</span><span>♫</span>
+  </div>
+
+
+  <!-- CONTENUTO PRINCIPALE -->
   <main class="container">
 
     <div class="card">
@@ -19,7 +159,8 @@
         <img src="impresoftGN.png" style="width:80%"/>
       </div>
 
-      <h1>WELCOME TO GN FACTOR</h1>
+      <h2>WELCOME TO</h2>
+      <h2>GN FACTOR</h2>
       <h3>Cosa vuoi cantare 🎵 ?</h3>
 
       <p>
